@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – FogShield by Securico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       DESIGN TOKENS
+    ============================================= */
+    :root {
+      /* Colors */
+      --color-bg:          #1e1e1e;
+      --color-bg-alt:      #252525;
+      --color-white:       #ffffff;
+      --color-red:         #a02b2d;
+      --color-grey-text:   #626262;
+      --color-border:      rgba(255,255,255,0.4);
+      --color-glass-bg:    rgba(126,126,126,0.21);
+
+      /* Font sizes */
+      --fs-hero:    64px;
+      --fs-h2:      56px;
+      --fs-h3:      32px;
+      --fs-nav:     24px;
+      --fs-body-md: 20px;
+      --fs-label:   24px;
+
+      /* Spacing */
+      --sp-xs:   10px;
+      --sp-sm:   16px;
+      --sp-md:   24px;
+      --sp-lg:   32px;
+      --sp-xl:   48px;
+      --sp-2xl:  64px;
+      --sp-side: 105px;
+
+      /* Radii */
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-logo: 21px;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-white);
+      font-family: 'Roboto', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+    ul  { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .u-container {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: var(--sp-side);
+    }
+
+    .u-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      height: 53px;
+      padding: 10px 15px 9px;
+      border-radius: var(--r-sm);
+      font-size: var(--fs-nav);
+      font-weight: 500;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .u-btn:hover { opacity: 0.85; }
+    .u-btn--white { background: var(--color-white); color: var(--color-bg); }
+    .u-btn__arrow {
+      display: inline-flex;
+      align-items: center;
+      width: 9px; height: 15px;
+      transform: rotate(89.54deg);
+    }
+    .u-btn__arrow svg { width: 14px; height: 9px; }
+
+    /* =============================================
+       HEADER / NAV
+    ============================================= */
+    .header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 200;
+      padding: 22px var(--sp-side);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(30,30,30,0.96), rgba(30,30,30,0));
+    }
+
+    .header__logo {
+      width: 114px;
+      height: 120px;
+      border-radius: var(--r-logo);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: 85px;
+    }
+
+    .nav__list {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .nav__item {
+      font-size: var(--fs-nav);
+      font-weight: 700;
+      color: var(--color-white);
+      cursor: pointer;
+      line-height: 34px;
+      transition: opacity 0.2s;
+    }
+    .nav__item:hover { opacity: 0.7; }
+    .nav__item--active { color: var(--color-white); }
+
+    /* Hamburger */
+    .header__hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px; height: 40px;
+      background: transparent;
+      padding: 4px;
+    }
+    .header__hamburger span {
+      display: block;
+      width: 28px; height: 2px;
+      background: var(--color-white);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+      transform-origin: center;
+    }
+    .header__hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .header__hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .header__hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .nav--mobile {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%; left: 0;
+      width: 100%;
+      background: rgba(20,20,20,0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.35s ease;
+    }
+    .nav--mobile.is-open { max-height: 500px; }
+    .nav--mobile .nav__item {
+      display: block;
+      padding: 16px var(--sp-side);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 20px;
+    }
+    .nav--mobile .header__cta {
+      margin: 20px var(--sp-side);
+      width: auto;
+    }
+
+    /* =============================================
+       PAGE HERO (Frame 1:4 top area)
+    ============================================= */
+    .page-hero {
+      position: relative;
+      min-height: 740px;
+      overflow: hidden;
+    }
+
+    .page-hero__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+    .page-hero__gradient-top {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 164px;
+      background: linear-gradient(to bottom, var(--color-bg), transparent);
+      z-index: 1;
+    }
+
+    .page-hero__gradient-bottom {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 300px;
+      background: linear-gradient(to top, var(--color-bg), transparent);
+      z-index: 1;
+    }
+
+    .page-hero__content {
+      position: relative;
+      z-index: 2;
+      padding-top: 180px;
+      padding-bottom: 80px;
+    }
+
+    .page-hero__label {
+      font-size: var(--fs-label);
+      font-weight: 700;
+      color: var(--color-red);
+      line-height: 34px;
+      margin-bottom: 24px;
+    }
+
+    .page-hero__title {
+      font-size: var(--fs-hero);
+      font-weight: 700;
+      line-height: 84px;
+      text-transform: capitalize;
+      color: var(--color-white);
+      max-width: 957px;
+    }
+
+    /* =============================================
+       TAB NAV (section switcher from frame 1:48)
+    ============================================= */
+    .tab-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--color-bg);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .tab-nav__inner {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-nav__inner::-webkit-scrollbar { display: none; }
+
+    .tab-nav__item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 28px 32px 0;
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--color-grey-text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+    .tab-nav__item:hover { color: var(--color-white); }
+    .tab-nav__item.active { color: var(--color-white); }
+
+    .tab-nav__underline {
+      height: 3px;
+      width: 100%;
+      background: transparent;
+      border-radius: 2px;
+    }
+    .tab-nav__item.active .tab-nav__underline {
+      background: var(--color-white);
+    }
+
+    /* =============================================
+       TAB PANELS
+    ============================================= */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* =============================================
+       SECTION: COMPANY PROFILES
+    ============================================= */
+    .company-section {
+      padding: 80px 0;
+    }
+
+    /* Sub-label above title */
+    .section__label {
+      font-size: var(--fs-label);
+      font-weight: 700;
+      color: var(--color-red);
+      line-height: 34px;
+      margin-bottom: 24px;
+    }
+
+    /* ---- Block: World leader ---- */
+    .about-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      padding: 0 var(--sp-side) 80px;
+    }
+
+    .about-block__title {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      line-height: 1.46;
+      color: var(--color-white);
+    }
+
+    .about-block__text {
+      font-size: var(--fs-body-md);
+      font-weight: 500;
+      line-height: 1.8;
+      color: var(--color-white);
+    }
+
+    .about-block__text p + p { margin-top: 1.4em; }
+
+    /* ---- Factory image full-width ---- */
+    .factory-section {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .factory-section__label {
+      font-size: var(--fs-label);
+      font-weight: 700;
+      color: var(--color-red);
+      line-height: 34px;
+      padding: 0 var(--sp-side);
+      margin-bottom: 24px;
+    }
+
+    .factory-section__title {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      line-height: 1.46;
+      color: var(--color-white);
+      padding: 0 var(--sp-side);
+      max-width: 697px;
+      margin-bottom: 48px;
+    }
+
+    .factory-section__img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ---- Securico block ---- */
+    .securico-block {
+      background: var(--color-bg-alt);
+      padding: 80px var(--sp-side);
+    }
+
+    .securico-block__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .securico-block__left {
+      position: relative;
+    }
+
+    .securico-block__divider-top,
+    .securico-block__divider-bottom {
+      width: 100%;
+      height: 2px;
+      background: rgba(255,255,255,0.15);
+      margin: 0;
+    }
+
+    .securico-block__logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 0;
+    }
+
+    .securico-block__logo {
+      width: 305px;
+      height: auto;
+    }
+
+    .securico-block__text {
+      font-size: var(--fs-body-md);
+      font-weight: 500;
+      line-height: 1.8;
+      color: var(--color-white);
+    }
+
+    .securico-block__text p + p { margin-top: 1.4em; }
+
+    /* =============================================
+       SECTION: Head Office (frame 1:48)
+    ============================================= */
+    .head-office-section {
+      padding: 80px 0;
+    }
+
+    .head-office-section__hero-content {
+      padding: 0 var(--sp-side) 48px;
+    }
+
+    .head-office-section__hero-label {
+      font-size: var(--fs-label);
+      font-weight: 700;
+      color: var(--color-red);
+      line-height: 34px;
+      margin-bottom: 24px;
+    }
+
+    .head-office-section__hero-title {
+      font-size: var(--fs-hero);
+      font-weight: 700;
+      line-height: 84px;
+      text-transform: capitalize;
+      color: var(--color-white);
+      max-width: 957px;
+      margin-bottom: 0;
+    }
+
+    .head-office-section__img {
+      width: 100%;
+      max-height: 660px;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+    }
+
+    .head-office-section__desc {
+      padding: 64px var(--sp-side) 0;
+      font-size: var(--fs-body-md);
+      font-weight: 500;
+      line-height: 1.8;
+      color: var(--color-white);
+      max-width: 1536px;
+    }
+
+    .head-office-section__desc p + p { margin-top: 1.4em; }
+
+    /* =============================================
+       PLACEHOLDER SECTIONS (Awards, Journey, etc.)
+    ============================================= */
+    .placeholder-section {
+      padding: 120px var(--sp-side);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 20px;
+      min-height: 400px;
+    }
+
+    .placeholder-section__title {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      color: var(--color-white);
+    }
+
+    .placeholder-section__text {
+      font-size: var(--fs-body-md);
+      color: rgba(255,255,255,0.5);
+      max-width: 600px;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .footer {
+      background: var(--color-bg);
+      padding: 80px var(--sp-side) 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer__main {
+      display: grid;
+      grid-template-columns: 180px 1fr 1fr 1fr 200px;
+      gap: 60px;
+      align-items: start;
+      padding-bottom: 64px;
+    }
+
+    .footer__logo {
+      width: 114px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: var(--r-logo);
+    }
+
+    .footer__col-title {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 34px;
+      color: var(--color-white);
+      margin-bottom: 18px;
+    }
+
+    .footer__col-links { display: flex; flex-direction: column; }
+    .footer__col-links li {
+      font-size: var(--fs-body-md);
+      font-weight: 500;
+      line-height: 40px;
+      color: var(--color-white);
+      cursor: pointer;
+    }
+    .footer__col-links li:hover { opacity: 0.7; }
+
+    .footer__social { display: flex; gap: 24px; align-items: center; margin-top: 30px; }
+
+    .footer__social-icon {
+      width: 42px; height: 42px;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer__social-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .footer__social-icon--white { background: var(--color-white); }
+
+    .footer__bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 18px;
+      color: #f3f3f3;
+      text-transform: capitalize;
+    }
+
+    .footer__bottom-links { display: flex; gap: 19px; }
+
+    .footer__watermark {
+      position: absolute;
+      bottom: -20px; left: 0; right: 0;
+      font-size: clamp(60px, 18vw, 324px);
+      font-weight: 700;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    /* =============================================
+       RESPONSIVE – TABLET (max-width: 1024px)
+    ============================================= */
+    @media (max-width: 1024px) {
+      :root {
+        --fs-hero:    42px;
+        --fs-h2:      36px;
+        --fs-h3:      24px;
+        --fs-nav:     20px;
+        --sp-side:    40px;
+      }
+
+      .header { padding: 18px 32px; }
+      .header__logo { width: 72px; height: 76px; }
+      .header__right { display: none; }
+      .header__hamburger { display: flex; }
+      .nav--mobile { display: flex; }
+
+      .page-hero__title { font-size: 42px; line-height: 56px; }
+
+      .about-block { grid-template-columns: 1fr; gap: 40px; }
+      .securico-block__inner { grid-template-columns: 1fr; gap: 48px; }
+
+      .tab-nav__item { font-size: 22px; padding: 20px 24px 0; }
+
+      .footer__main { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer__watermark { font-size: 80px; }
+    }
+
+    /* =============================================
+       RESPONSIVE – MOBILE (max-width: 768px)
+    ============================================= */
+    @media (max-width: 768px) {
+      :root {
+        --fs-hero:    32px;
+        --fs-h2:      28px;
+        --fs-h3:      18px;
+        --sp-side:    24px;
+      }
+
+      .header { padding: 16px 24px; }
+      .header__logo { width: 56px; height: 60px; }
+      .nav--mobile .nav__item { padding: 14px 24px; font-size: 18px; }
+
+      .page-hero { min-height: 520px; }
+      .page-hero__content { padding-top: 140px; }
+      .page-hero__title { font-size: 32px; line-height: 44px; }
+
+      .tab-nav__item { font-size: 16px; padding: 16px 14px 0; gap: 12px; }
+
+      .about-block { padding: 0 24px 60px; }
+      .about-block__title { font-size: 28px; }
+
+      .factory-section__label,
+      .factory-section__title { padding: 0 24px; }
+      .factory-section__title { font-size: 28px; margin-bottom: 32px; }
+
+      .securico-block { padding: 60px 24px; }
+      .securico-block__logo { width: 200px; }
+
+      .head-office-section__hero-content { padding: 0 24px 40px; }
+      .head-office-section__hero-title { font-size: 32px; line-height: 46px; }
+      .head-office-section__desc { padding: 40px 24px 0; }
+
+      .footer__main { grid-template-columns: 1fr; gap: 32px; padding-bottom: 40px; }
+      .footer__bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .footer__watermark { font-size: 48px; }
+
+      .placeholder-section { padding: 80px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header" role="banner">
+    <a href="fogshield.html">
+      <img
+        class="header__logo"
+        src="https://www.figma.com/api/mcp/asset/9047a28b-345b-4021-979c-d66179c3db96"
+        alt="FogShield Logo"
+      />
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="header__right">
+      <nav aria-label="Primary navigation">
+        <ul class="nav__list">
+          <li class="nav__item">Products</li>
+          <li class="nav__item nav__item--active">About Us</li>
+          <li class="nav__item">Industry we serve</li>
+          <li class="nav__item">Find distributor</li>
+          <li class="nav__item">Career</li>
+        </ul>
+      </nav>
+      <a href="fogshield.html#contact" class="u-btn u-btn--white header__cta">
+        Get in touch
+        <span class="u-btn__arrow" aria-hidden="true">
+          <svg viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1L7 7L13 1" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- Hamburger -->
+    <button
+      class="header__hamburger"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Mobile nav -->
+    <nav class="nav--mobile" id="mobile-nav" aria-label="Mobile navigation">
+      <ul>
+        <li class="nav__item">Products</li>
+        <li class="nav__item nav__item--active">About Us</li>
+        <li class="nav__item">Industry we serve</li>
+        <li class="nav__item">Find distributor</li>
+        <li class="nav__item">Career</li>
+      </ul>
+      <a href="fogshield.html#contact" class="u-btn u-btn--white header__cta">
+        Get in touch
+        <span class="u-btn__arrow" aria-hidden="true">
+          <svg viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1L7 7L13 1" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== PAGE HERO (from node 1:48) ===================== -->
+    <section class="page-hero" aria-label="About Us Hero">
+      <img
+        class="page-hero__bg"
+        src="https://www.figma.com/api/mcp/asset/4459dfd0-ffbf-4974-9220-7ce89fec7bad"
+        alt="Securico manufacturing facility"
+      />
+      <div class="page-hero__gradient-top" aria-hidden="true"></div>
+      <div class="page-hero__gradient-bottom" aria-hidden="true"></div>
+
+      <div class="page-hero__content u-container">
+        <p class="page-hero__label">Company Profiles</p>
+        <h1 class="page-hero__title">
+          Engineering Precision.<br/>Powering Progress Since 1998
+        </h1>
+      </div>
+    </section>
+
+    <!-- ===================== TAB NAV (node 1:48 sub-tabs) ===================== -->
+    <nav class="tab-nav" aria-label="About Us sections">
+      <div class="tab-nav__inner u-container" style="padding-inline: var(--sp-side);">
+        <button class="tab-nav__item active" data-tab="company" aria-selected="true">
+          Company Profiles
+          <span class="tab-nav__underline" aria-hidden="true"></span>
+        </button>
+        <button class="tab-nav__item" data-tab="awards" aria-selected="false">
+          Awards &amp; Recognitions
+          <span class="tab-nav__underline" aria-hidden="true"></span>
+        </button>
+        <button class="tab-nav__item" data-tab="journey" aria-selected="false">
+          Our Journey So Far
+          <span class="tab-nav__underline" aria-hidden="true"></span>
+        </button>
+        <button class="tab-nav__item" data-tab="leadership" aria-selected="false">
+          Leadership
+          <span class="tab-nav__underline" aria-hidden="true"></span>
+        </button>
+        <button class="tab-nav__item" data-tab="skill" aria-selected="false">
+          Skill Development
+          <span class="tab-nav__underline" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===================== TAB PANELS ===================== -->
+
+    <!-- PANEL: Company Profiles (combines 1:48 head office + 1:4 content) -->
+    <div class="tab-panel active" id="tab-company" role="tabpanel" aria-label="Company Profiles">
+
+      <!-- Head Office full-width image section (node 1:48) -->
+      <section class="head-office-section" aria-label="Head Office">
+        <img
+          class="head-office-section__img"
+          src="https://www.figma.com/api/mcp/asset/b00b0ab8-a84f-44b0-9d59-28e092a61868"
+          alt="Securico head office building"
+        />
+        <div class="head-office-section__desc u-container" style="padding-inline: var(--sp-side);">
+          <p>FogSHIELD is Securico's next-generation IoT fogging ecosystem — engineered to stop intrusions instantly by eliminating visibility within seconds. Designed and manufactured in India by Securico, a four-decade security leader trusted by 4,000+ integrators nationwide. FogSHIELD combines Indian engineering excellence with UR Fog's industry-leading fogging fluid. The result is a breakthrough physical deterrence solution that creates a thick, impenetrable fog wall — stopping intruders, safeguarding assets, and enabling rapid response through multi-path communication, app control, and seamless integration with Securico alarm systems.</p>
+          <p>FogSHIELD is built for real-world Indian usage, electrical conditions and applications is trusted across retail stores, banks, warehouses, homes, offices, data centres, R&amp;D labs, cash vans, and high-risk environments.</p>
+        </div>
+      </section>
+
+      <!-- World leader + description (node 1:4) -->
+      <section class="company-section" aria-label="World Leader in Sensing Solutions">
+        <div class="about-block">
+          <div class="about-block__left">
+            <p class="section__label">We innovate</p>
+            <h2 class="about-block__title">World leader in sensing solutions</h2>
+          </div>
+          <div class="about-block__right">
+            <p class="about-block__text">
+              FogSHIELD is Securico's next-generation IoT fogging ecosystem — engineered to stop intrusions instantly by eliminating visibility within seconds. Designed and manufactured in India by Securico, a four-decade security leader trusted by 4,000+ integrators nationwide. FogSHIELD combines Indian engineering excellence with UR Fog's industry-leading fogging fluid. The result is a breakthrough physical deterrence solution that creates a thick, impenetrable fog wall — stopping intruders, safeguarding assets, and enabling rapid response through multi-path communication, app control, and seamless integration with Securico alarm systems.
+            </p>
+            <p class="about-block__text" style="margin-top:1.4em">
+              FogSHIELD is built for real-world Indian usage, electrical conditions and applications is trusted across retail stores, banks, warehouses, homes, offices, data centres, R&amp;D labs, cash vans, and high-risk environments.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Manufacturing Facilities (node 1:4) -->
+      <section class="factory-section" aria-label="Manufacturing Facilities">
+        <p class="factory-section__label">Manufacturing</p>
+        <h2 class="factory-section__title">3 world-class Manufacturing Facilities</h2>
+        <img
+          class="factory-section__img"
+          src="https://www.figma.com/api/mcp/asset/d78f541c-5e3c-459c-9af3-10737cd94612"
+          alt="Securico manufacturing facility exterior"
+        />
+      </section>
+
+      <!-- Securico About (node 1:4 bottom) -->
+      <section class="securico-block" aria-label="About Securico">
+        <div class="securico-block__inner">
+          <div class="securico-block__left">
+            <div class="securico-block__divider-top"></div>
+            <div class="securico-block__logo-wrap">
+              <img
+                class="securico-block__logo"
+                src="https://www.figma.com/api/mcp/asset/e2085231-5888-423c-8b3b-0f1f8b6caca2"
+                alt="Securico Logo"
+              />
+            </div>
+            <div class="securico-block__divider-bottom"></div>
+          </div>
+          <div class="securico-block__right">
+            <p class="securico-block__text">
+              Securico has completed 42 successful years of manufacturing excellence and offers a complete range of IoT based Electronic Security Systems. Securico is the chosen brand of more than 4000 security system integrators in over 300 cities across India. With a highly qualified in-house R&amp;D team, Securico is totally committed to providing the security industry with high-tech, multi-functional, top quality, low cost yet world-class products. Securico is privileged to have a large number of Indian and multinational banks along with thousands of corporate, commercial, retail and residential users as satisfied clients, which has been achieved through four decades of impeccable customer service and care.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /tab-panel company -->
+
+    <!-- PANEL: Awards & Recognitions -->
+    <div class="tab-panel" id="tab-awards" role="tabpanel" aria-label="Awards and Recognitions">
+      <div class="placeholder-section">
+        <h2 class="placeholder-section__title">Awards &amp; Recognitions</h2>
+        <p class="placeholder-section__text">Content coming soon.</p>
+      </div>
+    </div>
+
+    <!-- PANEL: Our Journey So Far -->
+    <div class="tab-panel" id="tab-journey" role="tabpanel" aria-label="Our Journey So Far">
+      <div class="placeholder-section">
+        <h2 class="placeholder-section__title">Our Journey So Far</h2>
+        <p class="placeholder-section__text">Content coming soon.</p>
+      </div>
+    </div>
+
+    <!-- PANEL: Leadership -->
+    <div class="tab-panel" id="tab-leadership" role="tabpanel" aria-label="Leadership">
+      <div class="placeholder-section">
+        <h2 class="placeholder-section__title">Leadership</h2>
+        <p class="placeholder-section__text">Content coming soon.</p>
+      </div>
+    </div>
+
+    <!-- PANEL: Skill Development -->
+    <div class="tab-panel" id="tab-skill" role="tabpanel" aria-label="Skill Development">
+      <div class="placeholder-section">
+        <h2 class="placeholder-section__title">Skill Development</h2>
+        <p class="placeholder-section__text">Content coming soon.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="footer__main">
+      <img
+        class="footer__logo"
+        src="https://www.figma.com/api/mcp/asset/9047a28b-345b-4021-979c-d66179c3db96"
+        alt="FogShield Logo"
+      />
+
+      <div>
+        <p class="footer__col-title">Platforms</p>
+        <ul class="footer__col-links">
+          <li>Fogshield Pro</li>
+          <li>Fogshield Nexus</li>
+          <li>Fogshield Edge</li>
+          <li>Monitoring Software</li>
+          <li>Monitoring Services</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Industry</p>
+        <ul class="footer__col-links">
+          <li>Jewelry Shops</li>
+          <li>Banks</li>
+          <li>Retail Stores</li>
+          <li>Warehouses</li>
+          <li>Commercial Building</li>
+          <li>Electronics Stores</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Company</p>
+        <ul class="footer__col-links">
+          <li>Products</li>
+          <li>Company</li>
+          <li>Career</li>
+          <li>FAQ's</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Get in Touch</p>
+        <div class="footer__social">
+          <div class="footer__social-icon">
+            <img src="https://www.figma.com/api/mcp/asset/75b74589-6597-4946-b7ef-0aae32fa7ce2" alt="LinkedIn" />
+          </div>
+          <div class="footer__social-icon footer__social-icon--white">
+            <img src="https://www.figma.com/api/mcp/asset/2a2913f2-b69e-463d-ba06-f340827e8bc4" alt="Facebook" />
+          </div>
+          <div class="footer__social-icon footer__social-icon--white">
+            <img src="https://www.figma.com/api/mcp/asset/c333caf2-624d-46f7-93d3-4270fc11ec77" alt="Twitter" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>Copyright © 2026 fogSHIELD by Securico. All Rights Reserved.</p>
+      <div class="footer__bottom-links">
+        <span>Privacy Policy</span>
+        <span>Terms &amp; Condition</span>
+      </div>
+    </div>
+
+    <p class="footer__watermark" aria-hidden="true">FogSHIELD</p>
+  </footer>
+
+  <script>
+    // =============================================
+    // Hamburger toggle
+    // =============================================
+    (function () {
+      var btn = document.querySelector('.header__hamburger');
+      var nav = document.getElementById('mobile-nav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        nav.classList.toggle('is-open', !expanded);
+      });
+      document.addEventListener('click', function (e) {
+        if (!btn.contains(e.target) && !nav.contains(e.target)) {
+          btn.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('is-open');
+        }
+      });
+    }());
+
+    // =============================================
+    // Tab switcher
+    // =============================================
+    (function () {
+      var tabMap = {
+        company:    'tab-company',
+        awards:     'tab-awards',
+        journey:    'tab-journey',
+        leadership: 'tab-leadership',
+        skill:      'tab-skill'
+      };
+
+      var buttons = document.querySelectorAll('.tab-nav__item');
+      var panels  = document.querySelectorAll('.tab-panel');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tab = btn.getAttribute('data-tab');
+
+          // Update buttons
+          buttons.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          // Update panels
+          panels.forEach(function (p) { p.classList.remove('active'); });
+          var target = document.getElementById(tabMap[tab]);
+          if (target) target.classList.add('active');
+
+          // Scroll to just below the sticky tab bar
+          var tabNav = document.querySelector('.tab-nav');
+          if (tabNav) {
+            var offset = tabNav.getBoundingClientRect().bottom + window.scrollY;
+            window.scrollTo({ top: offset, behavior: 'smooth' });
+          }
+        });
+      });
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FogShield â€“ Instant Intrusion Prevention</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="fogshield.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header" role="banner">
+    <img
+      class="header__logo"
+      src="https://www.figma.com/api/mcp/asset/8c73006e-e456-4b69-812e-ae6b72f37b67"
+      alt="FogShield Logo"
+    />
+
+    <!-- Desktop nav (hidden on tablet/mobile) -->
+    <div class="header__right">
+      <nav aria-label="Primary navigation">
+        <ul class="nav__list">
+          <li class="nav__item">Products</li>
+          <li><a class="nav__item" href="about.html">About Us</a></li>
+          <li class="nav__item">Industry we serve</li>
+          <li class="nav__item">Find distributor</li>
+          <li class="nav__item">Career</li>
+        </ul>
+      </nav>
+      <a href="#contact" class="u-btn u-btn--white header__cta">
+        Get in touch
+        <span class="u-btn__arrow" aria-hidden="true">
+          <svg viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1L7 7L13 1" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- Hamburger (shown on tablet/mobile) -->
+    <button
+      class="header__hamburger"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Mobile nav -->
+    <nav class="nav--mobile" id="mobile-nav" aria-label="Mobile navigation">
+      <ul>
+        <li class="nav__item">Products</li>
+        <li><a class="nav__item" href="about.html">About Us</a></li>
+        <li class="nav__item">Industry we serve</li>
+        <li class="nav__item">Find distributor</li>
+        <li class="nav__item">Career</li>
+      </ul>
+      <a href="#contact" class="u-btn u-btn--white header__cta">
+        Get in touch
+        <span class="u-btn__arrow" aria-hidden="true">
+          <svg viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1L7 7L13 1" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-label="Hero">
+      <img
+        class="hero__bg"
+        src="https://www.figma.com/api/mcp/asset/ebecbb2e-1cfe-46d1-b0d6-2a8215bec910"
+        alt="Security fog system in action"
+      />
+      <div class="hero__gradient-top" aria-hidden="true"></div>
+      <div class="hero__gradient-bottom" aria-hidden="true"></div>
+
+      <div class="hero__content u-container">
+        <div class="hero__text">
+          <h1 class="hero__title">
+            Instant Intrusion Prevention<br/>
+            with Advanced Security Fog System
+          </h1>
+          <p class="hero__subtitle">
+            Fogshield instantly fills protected spaces with dense, non-toxic fog when an intrusion is detected - stopping theft before it happens.
+          </p>
+        </div>
+        <a href="#about" class="u-btn u-btn--white">
+          Learn More
+          <span class="u-btn__arrow" aria-hidden="true">
+            <svg viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L7 7L13 1" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURES ===================== -->
+    <section class="features" aria-label="Key features">
+      <div class="features__grid">
+
+        <!-- Card 1: Instant fog deployment -->
+        <article class="feature-card u-card u-glass">
+          <div class="feature-card__icon-wrap">
+            <img class="feature-card__icon-bg" src="https://www.figma.com/api/mcp/asset/75322f3b-7a10-4776-864c-1051581e0454" alt="" aria-hidden="true"/>
+            <img class="feature-card__icon" src="https://www.figma.com/api/mcp/asset/720a62d1-bef4-4de0-b2b8-e34d62d00073" alt="" aria-hidden="true"/>
+          </div>
+          <div class="feature-card__body">
+            <h3 class="feature-card__title">Instant fog deployment</h3>
+            <p class="feature-card__desc">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          </div>
+        </article>
+
+        <!-- Card 2: Blocks visibility instantly -->
+        <article class="feature-card u-card u-glass">
+          <div class="feature-card__icon-wrap">
+            <img class="feature-card__icon-bg" src="https://www.figma.com/api/mcp/asset/75322f3b-7a10-4776-864c-1051581e0454" alt="" aria-hidden="true"/>
+            <img class="feature-card__icon" src="https://www.figma.com/api/mcp/asset/53c46604-88c5-4acf-910a-bfeedb4b61b0" alt="" aria-hidden="true"/>
+          </div>
+          <div class="feature-card__body">
+            <h3 class="feature-card__title">Blocks visibility instantly</h3>
+            <p class="feature-card__desc">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          </div>
+        </article>
+
+        <!-- Card 3: Prevents theft & vandalism -->
+        <article class="feature-card u-card u-glass">
+          <div class="feature-card__icon-wrap">
+            <img class="feature-card__icon-bg" src="https://www.figma.com/api/mcp/asset/75322f3b-7a10-4776-864c-1051581e0454" alt="" aria-hidden="true"/>
+            <img class="feature-card__icon" src="https://www.figma.com/api/mcp/asset/ca595d98-fe9e-44de-ad4f-3c18955a1848" alt="" aria-hidden="true"/>
+          </div>
+          <div class="feature-card__body">
+            <h3 class="feature-card__title">Prevents theft &amp; vandalism</h3>
+            <p class="feature-card__desc">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          </div>
+        </article>
+
+        <!-- Card 4: Safe for people & property -->
+        <article class="feature-card u-card u-glass">
+          <div class="feature-card__icon-wrap">
+            <img class="feature-card__icon-bg" src="https://www.figma.com/api/mcp/asset/75322f3b-7a10-4776-864c-1051581e0454" alt="" aria-hidden="true"/>
+            <img class="feature-card__icon" src="https://www.figma.com/api/mcp/asset/ab705786-4f6f-43c5-a0a9-821e28e57f79" alt="" aria-hidden="true"/>
+          </div>
+          <div class="feature-card__body">
+            <h3 class="feature-card__title">Safe for people &amp; property</h3>
+            <p class="feature-card__desc">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="about u-container" id="about" aria-label="About FogShield">
+      <div class="about__image-col">
+        <img
+          class="about__main-img"
+          src="https://www.figma.com/api/mcp/asset/db9f0ccb-ac4e-4865-8abe-c67a7f22961f"
+          alt="FogShield security device"
+        />
+      </div>
+
+      <div class="about__text-col">
+        <p class="about__label">About FogShield</p>
+        <div class="about__inner">
+          <div class="about__text-block">
+            <div>
+              <h2 class="about__title">The Future of Physical Security</h2>
+              <p class="about__desc about__desc--spaced">
+                FogSHIELD is Securico's next-generation IoT fogging ecosystem - engineered to stop intrusions instantly by eliminating visibility within seconds. Designed and manufactured in India by Securico, a four-decade security leader trusted by 4,000+ integrators nationwide.
+              </p>
+            </div>
+            <a href="#" class="u-btn u-btn--white u-btn--about">
+              Explore Technology
+              <span class="u-btn__arrow" aria-hidden="true">
+                <svg viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1L7 7L13 1" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="about__stats">
+            <!-- Stat: Deployment -->
+            <div class="stat-card">
+              <div class="stat-card__glass" aria-hidden="true"></div>
+              <p class="stat-card__title">Deployment</p>
+              <div class="stat-card__content">
+                <p>
+                  <span class="stat-card__number">1-10 </span><span class="stat-card__unit">Sec</span>
+                </p>
+                <p class="stat-card__desc">Adjustable fog release for different room sizes.</p>
+              </div>
+            </div>
+
+            <!-- Stat: Coverage -->
+            <div class="stat-card">
+              <div class="stat-card__glass" aria-hidden="true"></div>
+              <p class="stat-card__title">Coverage</p>
+              <div class="stat-card__content">
+                <p>
+                  <span class="stat-card__number">28,000</span><span class="stat-card__unit"> ftÂ³</span>
+                </p>
+                <p class="stat-card__desc">High-capacity fog protection for large spaces.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROBLEM & SOLUTION ===================== -->
+    <section class="problem-solution" aria-label="Problem and Solution">
+      <div class="problem-solution__header">
+        <p class="u-section-label">The Problem &amp; Solution</p>
+        <h2 class="u-section-title u-text-center">Why Alarms Aren't Enough</h2>
+        <p class="u-section-desc u-max-716">
+          Modern thieves exploit the gap between detection and response. FogShield closes that gap instantly.
+        </p>
+      </div>
+
+      <div class="problem-solution__cards u-container u-container--flush">
+        <!-- Problem Card -->
+        <article class="ps-card u-card u-glass">
+          <p class="ps-card__tag ps-card__tag--red">The Problem</p>
+          <h3 class="ps-card__title">Traditional Security Fails at the Critical Moment</h3>
+          <div class="ps-card__items">
+
+            <div class="ps-item">
+              <div class="ps-item__icon ps-item__icon--red">
+                <img src="https://www.figma.com/api/mcp/asset/80fc19bf-5b9a-4d0e-b36b-3e5bd6bc14d5" alt="" aria-hidden="true"/>
+              </div>
+              <div class="ps-item__body">
+                <p class="ps-item__title">Break-in takes under 2 minutes</p>
+                <p class="ps-item__desc">Experienced thieves bypass entry points before response teams are even dispatched.</p>
+              </div>
+            </div>
+
+            <div class="ps-item">
+              <div class="ps-item__icon ps-item__icon--red">
+                <img src="https://www.figma.com/api/mcp/asset/27e236ba-f7ee-424c-bd49-aa51645c6439" alt="" aria-hidden="true"/>
+              </div>
+              <div class="ps-item__body">
+                <p class="ps-item__title">Cameras only record - not prevent</p>
+                <p class="ps-item__desc">CCTV footage helps with prosecution but does nothing to stop theft in progress.</p>
+              </div>
+            </div>
+
+            <div class="ps-item">
+              <div class="ps-item__icon ps-item__icon--red">
+                <img src="https://www.figma.com/api/mcp/asset/b03f3b52-a414-485f-8c53-d3acd9cfb1ea" alt="" aria-hidden="true"/>
+              </div>
+              <div class="ps-item__body">
+                <p class="ps-item__title">Alarms alert - intruders still operate</p>
+                <p class="ps-item__desc">Sirens and notifications create noise but thieves complete their mission in the confusion.</p>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- Solution Card -->
+        <article class="ps-card u-card u-glass">
+          <p class="ps-card__tag ps-card__tag--teal">The FogShield Solution</p>
+          <h3 class="ps-card__title">Instant Fog. Instant Protection. Zero Visibility.</h3>
+          <div class="ps-card__items">
+
+            <div class="ps-item">
+              <div class="ps-item__icon ps-item__icon--teal">
+                <img src="https://www.figma.com/api/mcp/asset/9e274371-4a03-4ccc-bf39-7e55a843ea2a" alt="" aria-hidden="true"/>
+              </div>
+              <div class="ps-item__body">
+                <p class="ps-item__title">Deploys in under 30 seconds</p>
+                <p class="ps-item__desc">Triggered automatically via alarm integration, FogShield fills the space before thieves can act.</p>
+              </div>
+            </div>
+
+            <div class="ps-item">
+              <div class="ps-item__icon ps-item__icon--teal">
+                <img src="https://www.figma.com/api/mcp/asset/c425c497-47e0-41df-8165-a4d751951a42" alt="" aria-hidden="true"/>
+              </div>
+              <div class="ps-item__body">
+                <p class="ps-item__title">Zero visibility - zero ability to steal</p>
+                <p class="ps-item__desc">Visibility drops to less than 30cm, making it physically impossible to locate or carry assets.</p>
+              </div>
+            </div>
+
+            <div class="ps-item">
+              <div class="ps-item__icon ps-item__icon--teal">
+                <img src="https://www.figma.com/api/mcp/asset/aec312a3-d978-4655-84a5-fc7cb1ca30ae" alt="" aria-hidden="true"/>
+              </div>
+              <div class="ps-item__body">
+                <p class="ps-item__title">Intruders flee - assets stay secure</p>
+                <p class="ps-item__desc">Overwhelming sensory disruption causes intruders to abandon their plan and escape immediately.</p>
+              </div>
+            </div>
+
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== INDUSTRIES ===================== -->
+    <section class="industries" aria-label="Industries we serve">
+      <div class="industries__header">
+        <h2 class="u-section-title">Trusted by Industry Leaders</h2>
+        <p class="u-section-desc u-max-661">
+          Advanced fog security trusted by banks, retail stores, warehouses, and high-value facilities.
+        </p>
+      </div>
+
+      <div class="industries__grid u-container u-container--flush">
+        <article class="industry-card industry-card--flip" tabindex="0" role="button" aria-pressed="false" aria-label="Flip Healthcare card">
+          <div class="industry-card__inner">
+            <div class="industry-card__face industry-card__face--front">
+              <img
+                class="industry-card__img"
+                src="https://www.figma.com/api/mcp/asset/9ff5fd96-5996-4a3e-adf8-ad9435b60de6"
+                alt="Healthcare security"
+              />
+              <div class="industry-card__overlay" aria-hidden="true"></div>
+              <p class="industry-card__label">Healthcare</p>
+            </div>
+            <div class="industry-card__face industry-card__face--back">
+              <p class="industry-card__back-title">Healthcare</p>
+              <p class="industry-card__back-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="industry-card industry-card--flip" tabindex="0" role="button" aria-pressed="false" aria-label="Flip Ware Houses card">
+          <div class="industry-card__inner">
+            <div class="industry-card__face industry-card__face--front">
+              <img
+                class="industry-card__img"
+                src="https://www.figma.com/api/mcp/asset/333f8638-45e9-436f-bdd0-6b2270fa2a5c"
+                alt="Warehouse security"
+              />
+              <div class="industry-card__overlay" aria-hidden="true"></div>
+              <p class="industry-card__label">Ware Houses</p>
+            </div>
+            <div class="industry-card__face industry-card__face--back">
+              <p class="industry-card__back-title">Ware Houses</p>
+              <p class="industry-card__back-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="industry-card industry-card--flip" tabindex="0" role="button" aria-pressed="false" aria-label="Flip Bank card">
+          <div class="industry-card__inner">
+            <div class="industry-card__face industry-card__face--front">
+              <img
+                class="industry-card__img"
+                src="https://www.figma.com/api/mcp/asset/ec939f46-8489-45ff-b337-51f46aa0c8ad"
+                alt="Bank security"
+              />
+              <div class="industry-card__overlay" aria-hidden="true"></div>
+              <p class="industry-card__label">Bank</p>
+            </div>
+            <div class="industry-card__face industry-card__face--back">
+              <p class="industry-card__back-title">Bank</p>
+              <p class="industry-card__back-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="industry-card industry-card--flip" tabindex="0" role="button" aria-pressed="false" aria-label="Flip Commercial building card">
+          <div class="industry-card__inner">
+            <div class="industry-card__face industry-card__face--front">
+              <img
+                class="industry-card__img"
+                src="https://www.figma.com/api/mcp/asset/5ec44896-a3ae-4ddd-8045-e032b06f80b2"
+                alt="Commercial building security"
+              />
+              <div class="industry-card__overlay" aria-hidden="true"></div>
+              <p class="industry-card__label">Commercial building</p>
+            </div>
+            <div class="industry-card__face industry-card__face--back">
+              <p class="industry-card__back-title">Commercial building</p>
+              <p class="industry-card__back-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== VIDEO ===================== -->
+    <section class="video-section" aria-label="Live Demonstration">
+      <div class="video-section__header">
+        <p class="u-section-label">Live Demonstration</p>
+        <h2 class="u-section-title u-text-center">Real CCTV Footage of FogShield in Action</h2>
+        <p class="u-section-desc u-max-1018">
+          Watch real security incidents captured on CCTV showing how FogShield instantly fills the space with dense fog, stopping intruders in their tracks.
+        </p>
+      </div>
+
+      <div class="video-section__player" aria-label="Video player">
+        <div class="video-section__rec" aria-hidden="true">
+          <span class="video-section__rec-dot"></span>
+          <span class="video-section__rec-text">Rec</span>
+        </div>
+        <img
+          class="video-section__play video-section__play--interactive"
+          src="https://www.figma.com/api/mcp/asset/747a7aee-013c-466f-b516-943ca04c8577"
+          alt="Play video"
+        />
+        <img
+          class="video-section__preview"
+          src="https://www.figma.com/api/mcp/asset/643bd45c-98d4-4214-a30d-65dfe9cdfe45"
+          alt="CCTV footage preview"
+        />
+      </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="testimonials" aria-label="Customer Stories">
+      <div class="testimonials__header">
+        <p class="u-section-label">Customer Stories</p>
+        <h2 class="u-section-title u-text-center">Trusted by Businesses Worldwide</h2>
+        <p class="u-section-desc u-max-1018">
+          Hear from facility managers and security directors who rely on FogShield every night.
+        </p>
+      </div>
+
+      <div class="testimonials__grid u-container u-container--flush">
+
+        <article class="testimonial-card u-card u-glass">
+          <p class="testimonial-card__quote">"We had three break-in attempts in 18 months. After installing FogShield, the first attempt lasted 40 seconds before the intruder fled empty-handed. It's the best investment our group has ever made in security."</p>
+          <div class="testimonial-card__author">
+            <img class="testimonial-card__avatar" src="https://www.figma.com/api/mcp/asset/51e10334-6a29-4c08-9c74-ce951fe49a58" alt="Marcus Reynolds" />
+            <div class="testimonial-card__info">
+              <p class="testimonial-card__name">Marcus Reynolds</p>
+              <p class="testimonial-card__role">Head of Security, PrimeMart Retail Group</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card u-card u-glass">
+          <p class="testimonial-card__quote">"Our jewellery showroom carries over Â£2 million in stock. FogShield gave our insurers and our team genuine confidence. The fog fills the entire floor in 20 seconds â€” it's extraordinary technology."</p>
+          <div class="testimonial-card__author">
+            <img class="testimonial-card__avatar" src="https://www.figma.com/api/mcp/asset/51e10334-6a29-4c08-9c74-ce951fe49a58" alt="Sophia Andreou" />
+            <div class="testimonial-card__info">
+              <p class="testimonial-card__name">Sophia Andreou</p>
+              <p class="testimonial-card__role">Owner, Aurelius Fine Jewellery</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card u-card u-glass">
+          <p class="testimonial-card__quote">"We manage 8 distribution centres across the country. FogShield integrated seamlessly with our existing alarm systems and the support team was exceptional from day one. Zero incidents since installation."</p>
+          <div class="testimonial-card__author">
+            <img class="testimonial-card__avatar" src="https://www.figma.com/api/mcp/asset/51e10334-6a29-4c08-9c74-ce951fe49a58" alt="David Kessler" />
+            <div class="testimonial-card__info">
+              <p class="testimonial-card__name">David Kessler</p>
+              <p class="testimonial-card__role">Ops Director, NovaTrans Logistics</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card u-card u-glass">
+          <p class="testimonial-card__quote">"We had three break-in attempts in 18 months. After installing FogShield, the first attempt lasted 40 seconds before the intruder fled empty-handed. It's the best investment our group has ever made in security."</p>
+          <div class="testimonial-card__author">
+            <img class="testimonial-card__avatar" src="https://www.figma.com/api/mcp/asset/51e10334-6a29-4c08-9c74-ce951fe49a58" alt="Marcus Reynolds" />
+            <div class="testimonial-card__info">
+              <p class="testimonial-card__name">Marcus Reynolds</p>
+              <p class="testimonial-card__role">Head of Security, PrimeMart Retail Group</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== RESOURCES ===================== -->
+    <section class="resources" aria-label="Resource Library">
+      <div class="resources__header">
+        <p class="u-section-label">Resource Library</p>
+        <h2 class="u-section-title u-text-center">Technical Documentation</h2>
+        <p class="u-section-desc u-max-1018">
+          Download product brochures, technical specifications, and installation guides for your reference.
+        </p>
+      </div>
+
+      <div class="resources__widget">
+        <div class="resources__left">
+          <p class="resources__doc-item" data-doc="0">FogSHIELD Brochure</p>
+          <p class="resources__doc-item active" data-doc="1">Strong Room Brochure</p>
+          <p class="resources__doc-item" data-doc="2">Cash Van Brochure</p>
+        </div>
+        <div class="resources__right">
+          <div class="resources__right-glass" aria-hidden="true"></div>
+          <div class="resources__right-content">
+            <div class="resources__doc-detail">
+              <h3 class="resources__doc-title">Strong Room Brochure</h3>
+              <p class="resources__doc-desc">
+                Detailed engineering specs including fog output rates, coverage areas, fluid consumption, and integration protocols.
+              </p>
+            </div>
+            <a href="#" class="resources__download">
+              Download PDF
+              <img src="https://www.figma.com/api/mcp/asset/719eecad-6c32-4b55-a502-3dc4fd33ae63" alt="" aria-hidden="true"/>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="cta-section" id="contact" aria-label="Take Action">
+      <div class="cta-section__header">
+        <p class="u-section-label">Take Action Now</p>
+        <h2 class="cta-section__title">Protect Your Business Before Theft Happens</h2>
+        <p class="cta-section__desc">
+          Don't wait for an incident. Get a free site assessment and customised FogShield proposal for your facility.
+        </p>
+      </div>
+      <div class="cta-section__btns">
+        <a href="#" class="u-btn u-btn--white u-btn--cta-primary">
+          Request a Demo
+          <span class="u-btn__arrow" aria-hidden="true">
+            <svg viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L7 7L13 1" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </a>
+        <a href="#" class="u-btn u-btn--outline u-btn--cta-secondary">
+          Contact Us
+          <span class="u-btn__arrow" aria-hidden="true">
+            <svg viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L7 7L13 1" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="footer__main u-container u-container--flush">
+
+      <img
+        class="footer__logo"
+        src="https://www.figma.com/api/mcp/asset/8c73006e-e456-4b69-812e-ae6b72f37b67"
+        alt="FogShield Logo"
+      />
+
+      <div>
+        <p class="footer__col-title">Platforms</p>
+        <ul class="footer__col-links">
+          <li>Fogshield Pro</li>
+          <li>Fogshield Nexus</li>
+          <li>Fogshield Edge</li>
+          <li>Monitoring Software</li>
+          <li>Monitoring Services</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Industry</p>
+        <ul class="footer__col-links">
+          <li>Jewelry Shops</li>
+          <li>Banks</li>
+          <li>Retail Stores</li>
+          <li>Warehouses</li>
+          <li>Commercial Building</li>
+          <li>Electronics Stores</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Company</p>
+        <ul class="footer__col-links">
+          <li>Products</li>
+          <li>Company</li>
+          <li>Career</li>
+          <li>FAQ's</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Get in Touch</p>
+        <div class="footer__social">
+          <div class="footer__social-icon">
+            <img src="https://www.figma.com/api/mcp/asset/75b74589-6597-4946-b7ef-0aae32fa7ce2" alt="LinkedIn" />
+          </div>
+          <div class="footer__social-icon footer__social-icon--light">
+            <img src="https://www.figma.com/api/mcp/asset/2a2913f2-b69e-463d-ba06-f340827e8bc4" alt="Facebook" />
+          </div>
+          <div class="footer__social-icon footer__social-icon--light">
+            <img src="https://www.figma.com/api/mcp/asset/c333caf2-624d-46f7-93d3-4270fc11ec77" alt="Twitter" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom u-container u-container--flush">
+      <p>Copyright Â© 2026 fogSHIELD by Securico. All Rights Reserved.</p>
+      <div class="footer__bottom-links">
+        <span>Privacy Policy</span>
+        <span>Terms &amp; Condition</span>
+      </div>
+    </div>
+
+    <p class="footer__watermark" aria-hidden="true">FogSHIELD</p>
+  </footer>
+
+    <script src="fogshield.js"></script>
+</body>
+</html>
+
